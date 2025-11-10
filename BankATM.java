@@ -1,15 +1,28 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 
-// Class to represent a single Account
+/*
+ * ================================
+ * Class: Account
+ * -------------------------------
+ * Represents a single customer's bank account.
+ * Demonstrates OOP concepts:
+ * - Encapsulation (private data, public getters/setters)
+ * - Data hiding (balance cannot be accessed directly)
+ * ================================
+ */
 class Account {
+    // Private instance variables (Encapsulation)
     private String accountNumber;
     private String customerName;
     private double balance;
 
+    // Constructor (used to initialize an Account object)
     public Account(String accountNumber, String customerName, double initialDeposit) {
         this.accountNumber = accountNumber;
         this.customerName = customerName;
+
+        // Constraint: Initial deposit must be greater than 0
         if (initialDeposit <= 0) {
             System.out.println("Initial deposit must be greater than zero.");
             this.balance = 0;
@@ -18,6 +31,7 @@ class Account {
         }
     }
 
+    // Getter methods (for encapsulated fields)
     public String getAccountNumber() {
         return accountNumber;
     }
@@ -30,6 +44,12 @@ class Account {
         return balance;
     }
 
+    /*
+     * Method: deposit()
+     * -----------------
+     * Allows adding money to the account.
+     * Demonstrates Data validation and Encapsulation.
+     */
     public void deposit(double amount) {
         if (amount <= 0) {
             System.out.println("Deposit amount must be positive.");
@@ -39,6 +59,11 @@ class Account {
         }
     }
 
+    /*
+     * Method: withdraw()
+     * ------------------
+     * Allows withdrawing money if balance is sufficient.
+     */
     public void withdraw(double amount) {
         if (amount <= 0) {
             System.out.println("Withdraw amount must be positive.");
@@ -50,6 +75,11 @@ class Account {
         }
     }
 
+    /*
+     * Method: displayAccountInfo()
+     * ----------------------------
+     * Prints the details of the account.
+     */
     public void displayAccountInfo() {
         System.out.println("Account Number: " + accountNumber);
         System.out.println("Customer Name: " + customerName);
@@ -57,19 +87,40 @@ class Account {
     }
 }
 
-// Class to represent the Bank
+/*
+ * ================================
+ * Class: Bank
+ * -------------------------------
+ * Represents the bank itself, which manages multiple accounts.
+ * Demonstrates OOP concepts:
+ * - Composition (Bank HAS a collection of Accounts)
+ * - Abstraction (high-level management of accounts)
+ * ================================
+ */
 class Bank {
+    // Collection to hold multiple Account objects (Composition)
     private ArrayList<Account> accounts;
 
+    // Constructor initializes the accounts list
     public Bank() {
         accounts = new ArrayList<>();
     }
 
+    /*
+     * Method: addAccount()
+     * --------------------
+     * Adds a new Account object to the bank.
+     */
     public void addAccount(Account account) {
         accounts.add(account);
         System.out.println("Account created successfully!");
     }
 
+    /*
+     * Method: removeAccount()
+     * -----------------------
+     * Removes an existing account from the bank by account number.
+     */
     public void removeAccount(String accNumber) {
         Account acc = findAccount(accNumber);
         if (acc != null) {
@@ -80,6 +131,12 @@ class Bank {
         }
     }
 
+    /*
+     * Method: findAccount()
+     * ---------------------
+     * Searches for an account by account number and returns it.
+     * Used by other methods like deposit, withdraw, etc.
+     */
     public Account findAccount(String accNumber) {
         for (Account acc : accounts) {
             if (acc.getAccountNumber().equals(accNumber)) {
@@ -89,6 +146,11 @@ class Bank {
         return null;
     }
 
+    /*
+     * Method: displayAllAccounts()
+     * ----------------------------
+     * Prints details of all accounts in the bank.
+     */
     public void displayAllAccounts() {
         if (accounts.isEmpty()) {
             System.out.println("No accounts available.");
@@ -101,13 +163,23 @@ class Bank {
     }
 }
 
-// Main class with ATM menu interface
+/*
+ * ================================
+ * Class: BankATM (Main Class)
+ * -------------------------------
+ * Entry point of the program.
+ * Demonstrates:
+ * - Abstraction (user interacts through a simple ATM menu)
+ * - Object creation and method calls
+ * ================================
+ */
 public class BankATM {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        Bank bank = new Bank();
-        int choice;
+        Scanner sc = new Scanner(System.in); // For keyboard input
+        Bank bank = new Bank(); // Creating a Bank object (Composition)
+        int choice; // User menu choice variable
 
+        // Loop for ATM Menu (runs until user chooses to exit)
         do {
             System.out.println("\n===== ATM MENU =====");
             System.out.println("1. Create Account");
@@ -121,7 +193,7 @@ public class BankATM {
             choice = sc.nextInt();
 
             switch (choice) {
-                case 1:
+                case 1: // Create new account
                     System.out.print("Enter Account Number: ");
                     String accNo = sc.next();
                     System.out.print("Enter Customer Name: ");
@@ -129,11 +201,13 @@ public class BankATM {
                     String name = sc.nextLine();
                     System.out.print("Enter Initial Deposit: ");
                     double dep = sc.nextDouble();
+
+                    // Create new Account object and add it to the Bank
                     Account acc = new Account(accNo, name, dep);
                     bank.addAccount(acc);
                     break;
 
-                case 2:
+                case 2: // Deposit money
                     System.out.print("Enter Account Number: ");
                     accNo = sc.next();
                     Account accDeposit = bank.findAccount(accNo);
@@ -146,7 +220,7 @@ public class BankATM {
                     }
                     break;
 
-                case 3:
+                case 3: // Withdraw money
                     System.out.print("Enter Account Number: ");
                     accNo = sc.next();
                     Account accWithdraw = bank.findAccount(accNo);
@@ -159,13 +233,13 @@ public class BankATM {
                     }
                     break;
 
-                case 4:
+                case 4: // Remove account
                     System.out.print("Enter Account Number to remove: ");
                     accNo = sc.next();
                     bank.removeAccount(accNo);
                     break;
 
-                case 5:
+                case 5: // Show details of one account
                     System.out.print("Enter Account Number: ");
                     accNo = sc.next();
                     Account accInfo = bank.findAccount(accNo);
@@ -176,20 +250,20 @@ public class BankATM {
                     }
                     break;
 
-                case 6:
+                case 6: // Show all accounts
                     bank.displayAllAccounts();
                     break;
 
-                case 0:
+                case 0: // Exit program
                     System.out.println("Thank you for using the ATM. Goodbye!");
                     break;
 
-                default:
+                default: // Invalid input
                     System.out.println("Invalid choice! Try again.");
             }
 
-        } while (choice != 0);
+        } while (choice != 0); // Repeat menu until user exits
 
-        sc.close();
+        sc.close(); // Close scanner
     }
 }
