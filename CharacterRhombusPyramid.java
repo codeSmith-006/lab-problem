@@ -1,3 +1,17 @@
+// bo ‘Write a Java program to display the following character fA
+// | rhombus structure. ABCER
+// ABCDCBA
+// ) ABCDEDCBA
+// Input the number: 7 ABCDEFEDCEA
+// Expected ABCDEFGFEDCEA
+// ABCDEFEDCBA
+// ABCDEDCBA
+// Test Data ge
+// Output : en
+// | a
+// J
+
+
 import java.util.Scanner;
 
 public class CharacterRhombusPyramid {

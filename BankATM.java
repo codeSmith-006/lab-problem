@@ -1,3 +1,12 @@
+// Problem: a. Write a Java program to create a class called "Bank" with a collection of accounts and met
+// and remove accounts, and to deposit and withdraw money. Also define a class called "A
+// account details of a particular customer. Add some constraint like banlance will not zero or
+// Creating an Account class which has deposit () and withdraw () methods. You should also mak
+// program as ATM menu interface. Beside Account information as private instance variables.
+
+
+// Solution: ------------>
+
 import java.util.ArrayList;
 import java.util.Scanner;
 

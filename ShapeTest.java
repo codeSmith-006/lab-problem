@@ -1,3 +1,8 @@
+// Write a Java program to create a base class Shape with methods draw() and ¢
+// two subclasses Circle and Cylinder. Override the draw() method in
+// respective shape. In addition, override the calculateArea() method in
+// calculate and return the total surface area of the cylinder.
+
 import java.util.Scanner;
 
 /*

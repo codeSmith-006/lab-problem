@@ -1,3 +1,6 @@
+// ‘Write a Java program to create and display unique five-digit number using 1, 2, 3, 4.5,
+// Also count how many five-digit unique numbers are there,
+
 public class UniqueFiveDigitNumbers {
     public static void main(String[] args) {
         int count = 0; // To count total unique numbers

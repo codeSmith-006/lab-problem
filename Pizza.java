@@ -1,3 +1,24 @@
+// Pizza that stores information about a single pizza. It should contain the
+// a. Private instance variables to store the size of the pizza (either small, medium,
+// or large), the number of cheese toppings, the number of pepperoni toppings,
+// i and the number of ham toppings
+// b. Constructor(s) that set all of the instance variables.
+// c. Public methods to get and set the instance variables.
+// d. A public method named calcCost( ) that returns a double that is the cost of the
+// pizza.
+// e. Public method named getDescription( ) that returns a String containing the
+// : pizza size, quantity of each topping.
+// cost is determined by:
+// : $10 + $2 per topping
+// ‘Medium: $12 + $2 per topping
+// Large: $14 + $2 per topping
+// Write test code to create several pizzas and output their descriptions. For example, a large
+// pizza with one cheese, one pepperoni and two ham toppings should cost a total of $22.
+// Now Create a PizzaOrder class that allows up to three pizzas to be saved in an order. Each
+// } pizza saved should be a Pizza object. Create a method calcTotal() that returns the cost of
+// order. In the runner, order two pizzas and return the total cost.
+
+
 /*
  * ==============================================
  * Class: Pizza

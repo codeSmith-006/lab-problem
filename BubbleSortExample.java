@@ -1,3 +1,12 @@
+// Problem: b. Write a Java program to sort an array of given integers using the Bubble n
+// and Descending) Algorithm, Input need to take from keyboard
+
+// Original Array:[7, -5, 3,2, 1, 0, 45) i
+// Sorted Array : [-5,0, 1,2,3,7,45 :]
+
+// Solution: ------->
+
+
 import java.util.Scanner;
 
 public class BubbleSortExample {
